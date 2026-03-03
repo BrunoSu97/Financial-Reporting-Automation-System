@@ -1,0 +1,36 @@
+# Credenciais - NUNCA commitar!
+.env
+service_account.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Dados de execucao
+arquivos/
+logs/
+temp/
+downloads/
+*.log
+*.log.*
+*.gz
+
+# Chrome driver
+chromedriver.exe
+chromedriver
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

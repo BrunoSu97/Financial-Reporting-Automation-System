@@ -1,0 +1,145 @@
+{
+  "financial_bancario": {
+    "name": "financial_bancario",
+    "description": "Robo Sistema Financeiro para relatórios bancários",
+    "type": "local",
+    "endpoint": "/api/execute/integrado/bancario",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "mes": "required",
+      "ano": "required",
+      "base_folder_name": "optional",
+      "drive_compartilhado_id_upload": "optional"
+    }
+  },
+  "financial_analitico": {
+    "name": "financial_analitico",
+    "description": "Robo Sistema Financeiro para relatórios analíticos",
+    "type": "local",
+    "endpoint": "/api/execute/integrado/analitico",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "mes": "required",
+      "ano": "required",
+      "base_folder_name": "optional",
+      "drive_compartilhado_id_upload": "optional"
+    }
+  },
+  "financial_folhapagamento": {
+    "name": "financial_folhapagamento",
+    "description": "Robo Sistema Financeiro para folha de pagamento",
+    "type": "local",
+    "endpoint": "/api/execute/integrado/folhapagamento",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "mes": "required",
+      "ano": "required",
+      "base_folder_name": "optional",
+      "drive_compartilhado_id_upload": "optional",
+      "condominios_usar_mes_atual": "optional (array) - Lista de códigos de condomínios que devem sempre usar o mês atual, ignorando o parâmetro 'mes'",
+      "condominios_excluir": "optional (array) - Lista de códigos de condomínios a serem excluídos do processamento em lote"
+    }
+  },
+  "accounting_bancario": {
+    "name": "accounting_bancario",
+    "description": "Robo Sistema Contabil para upload bancário",
+    "type": "local",
+    "endpoint": "/api/execute/contabil/bancario",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "mes": "required",
+      "ano": "required",
+      "conta_contabil": "optional"
+    }
+  },
+  "accounting_analitico": {
+    "name": "accounting_analitico",
+    "description": "Robo Sistema Contabil para upload analítico",
+    "type": "local",
+    "endpoint": "/api/execute/contabil-analitico",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "mes": "required",
+      "ano": "required"
+    }
+  },
+  "upload_autonomo": {
+    "name": "upload_autonomo",
+    "description": "Servico Contabil para processamento autônomo",
+    "type": "microservice",
+    "host": "localhost",
+    "port": "5568",
+    "endpoint": "/api/execute/upload_autonomo",
+    "status_endpoint": "/api/execution/status",
+    "health_endpoint": "/health",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "conta_contabil": "optional",
+      "mes": "optional",
+      "ano": "optional",
+      "data_inicial": "optional",
+      "data_final": "optional",
+      "historico": "optional",
+      "drive_compartilhado_id": "optional",
+      "pasta_principal": "optional",
+      "subpasta": "optional",
+      "extensao": "optional"
+    }
+  },
+  "upload_folhapagamento": {
+    "name": "upload_folhapagamento",
+    "description": "Servico Contabil para upload folha de pagamento",
+    "type": "microservice",
+    "host": "localhost",
+    "port": "5567",
+    "endpoint": "/api/execute/upload_folhapagamento",
+    "status_endpoint": "/api/execution/status",
+    "health_endpoint": "/health",
+    "requires_auth": false,
+    "parameters": {
+      "codigo_condominio": "required",
+      "conta_contabil": "optional",
+      "mes": "optional",
+      "ano": "optional",
+      "data_inicial": "optional",
+      "data_final": "optional",
+      "historico": "optional",
+      "drive_compartilhado_id": "optional",
+      "pasta_principal": "optional",
+      "subpasta": "optional",
+      "extensao": "optional",
+      "arquivo_bancario": "optional",
+      "arquivo_analitico": "optional"
+    }
+  },
+  "upload_unico": {
+    "name": "upload_unico",
+    "description": "Servico Contabil para upload único com localização automática",
+    "type": "microservice",
+    "host": "localhost",
+    "port": "5570",
+    "endpoint": "/api/execute/upload_unico",
+    "status_endpoint": "/api/execution/status",
+    "health_endpoint": "/health",
+    "requires_auth": false,
+    "parameters": {
+      "drive_compartilhado_id": "required",
+      "subpasta": "required",
+      "pasta_principal": "optional",
+      "codigo_condominio": "optional",
+      "ano": "optional",
+      "mes": "optional",
+      "extensao": "optional",
+      "conta_contabil": "optional",
+      "data_inicial": "optional",
+      "data_final": "optional",
+      "historico": "optional"
+    }
+  }
+}
